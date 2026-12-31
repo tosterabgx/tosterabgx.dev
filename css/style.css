@@ -10,9 +10,7 @@
   --soft: #30443a;
   --quiet: #4c6156;
   --line: #cbdfd4;
-  --gold: #b07c00;
-  --silver: #74848b;
-  --bronze: #ad5c2c;
+  --gold: #e2c178;
   --display: "Funnel Display", system-ui, sans-serif;
   --text: "Funnel Sans", system-ui, sans-serif;
   --side: clamp(20px, 4.5vw, 64px);
@@ -212,12 +210,28 @@ a:hover {
 }
 
 #honors {
-  padding-top: 104px;
+  margin-top: 136px;
+  padding-block: 120px 128px;
+  background: var(--deep);
+  color: #ffffff;
+}
+
+.now {
+  margin-top: 24px;
+  max-width: 34em;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.now strong {
+  color: var(--gold);
+  font-weight: 600;
 }
 
 .wins {
   list-style: none;
-  margin: 40px -24px 0;
+  margin: 48px -24px 0;
 }
 
 .wins li {
@@ -225,45 +239,27 @@ a:hover {
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
   gap: 8px 32px;
   align-items: center;
-  padding: 24px;
-  border-top: 1px solid var(--line);
+  padding: 34px 24px;
+  border-top: 1px solid #2a4a3c;
 }
 
 .wins li:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #2a4a3c;
 }
 
 .wins h3 {
-  color: var(--medal);
-  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  color: var(--gold);
+  font-size: clamp(2.9rem, 5.8vw, 5.25rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
 }
 
-.wins .gold {
-  --medal: var(--gold);
-  padding-block: 30px;
+.wins .first {
+  padding-block: 48px;
 }
 
-.wins .silver {
-  --medal: var(--silver);
-}
-
-.wins .bronze {
-  --medal: var(--bronze);
-}
-
-.wins .other {
-  --medal: var(--green);
-}
-
-.wins .gold h3 {
-  font-size: clamp(4.5rem, 11.5vw, 10.5rem);
-}
-
-.wins .silver h3,
-.wins .bronze h3 {
-  font-size: clamp(3.5rem, 7.4vw, 6.75rem);
+.wins .first h3 {
+  font-size: clamp(3rem, 7.6vw, 7.25rem);
 }
 
 .wins b {
@@ -274,38 +270,29 @@ a:hover {
 }
 
 .wins p {
-  font-size: 18px;
-}
-
-.wins p+p {
-  margin-top: 12px;
+  margin-top: 8px;
   max-width: 46ch;
+  font-size: 18px;
+  color: #cfe0d6;
 }
 
 .wins .year {
+  color: var(--gold);
   font-size: 24px;
   font-weight: 600;
 }
 
 .wins li:hover {
-  background: var(--medal);
+  background: var(--gold);
 }
 
 .wins li:hover,
-.wins li:hover h3 {
-  color: #ffffff;
-}
-
-.wins .silver:hover {
-  background: #5f6f76;
-}
-
-.wins .gold:hover {
-  background: #8f6400;
+.wins li:hover :is(h3, p, .year) {
+  color: var(--deep);
 }
 
 #projects {
-  padding-top: 136px;
+  padding-top: 104px;
 }
 
 .shot {
@@ -509,7 +496,8 @@ footer small {
 
 @media (max-width: 760px) {
   #honors {
-    padding-top: 48px;
+    margin-top: 96px;
+    padding-block: 80px 88px;
   }
 
   .wins {
@@ -522,7 +510,7 @@ footer small {
   }
 
   #projects {
-    padding-top: 96px;
+    padding-top: 48px;
   }
 
   .lead,
