@@ -7,13 +7,7 @@
   <title>Arsenii Misiurenko</title>
 
   <script>
-    const ME = {
-      name: "Arsenii Misiurenko",
-      github: "tosterabgx",
-      linkedin: "your-name",
-      intro: true
-    };
-    if (ME.intro && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-on');
       setTimeout(() => document.documentElement.classList.remove('intro-on'), 6000);
     }
@@ -662,7 +656,7 @@
     <div class="photo">
       <div class="layer photo-back" role="img" aria-label="Arsenii, smiling, in a garden with green mountains behind">
       </div>
-      <h1 data-name>Arsenii Misiurenko</h1>
+      <h1>Arsenii Misiurenko</h1>
       <div class="layer photo-front" aria-hidden="true"></div>
     </div>
     <div class="top">
@@ -670,8 +664,8 @@
         <a href="#honors">Honors</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
-        <a data-github href="https://github.com/your-username">GitHub</a>
-        <a data-linkedin href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+        <a href="https://github.com/tosterabgx">GitHub</a>
+        <a href="https://www.linkedin.com/in/arsenii-misiurenko-9a4940431/">LinkedIn</a>
       </nav>
     </div>
     <p class="intro">I want to make technology safer, so life gets easier.</p>
@@ -730,7 +724,7 @@
           <h3>[Your favorite project]</h3>
           <p class="soft">[What it does, in one sentence. Then the part you built yourself.]</p>
           <p class="tools">[Language], [main tool], [year]</p>
-          <a class="code" data-github href="https://github.com/your-username">See the code</a>
+          <a class="code" href="https://github.com/tosterabgx">See the code</a>
         </div>
       </article>
       <div class="pair">
@@ -739,14 +733,14 @@
               onerror="this.remove()"></div>
           <h3>[Second project]</h3>
           <p class="soft">[The problem it solves, and what you learned by attacking it yourself.]</p>
-          <a class="code" data-github href="https://github.com/your-username">See the code</a>
+          <a class="code" href="https://github.com/tosterabgx">See the code</a>
         </article>
         <article>
           <div class="shot">Project three screenshot<img src="project-3.png" alt="Screenshot of my third project"
               onerror="this.remove()"></div>
           <h3>[Third project]</h3>
           <p class="soft">[Who uses it, or what result it reached.]</p>
-          <a class="code" data-github href="https://github.com/your-username">See the code</a>
+          <a class="code" href="https://github.com/tosterabgx">See the code</a>
         </article>
       </div>
     </section>
@@ -805,10 +799,10 @@
     <div class="wrap">
       <h2>Come and say hello</h2>
       <div class="btns">
-        <a class="btn" data-github href="https://github.com/your-username">GitHub</a>
-        <a class="btn quiet" data-linkedin href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+        <a class="btn" href="https://github.com/tosterabgx">GitHub</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/arsenii-misiurenko-9a4940431/">LinkedIn</a>
       </div>
-      <small><span data-name>Arsenii Misiurenko</span>, university application portfolio</small>
+      <small>Arsenii Misiurenko, university application portfolio</small>
     </div>
   </footer>
 
@@ -862,19 +856,12 @@
   </style>
 
   <script>
-    const all = (s) => document.querySelectorAll(s);
-
-    document.title = ME.name;
-    all('[data-name]').forEach((e) => { e.textContent = ME.name; });
-    all('[data-github]').forEach((e) => { e.href = 'https://github.com/' + ME.github; });
-    all('[data-linkedin]').forEach((e) => { e.href = 'https://www.linkedin.com/in/' + ME.linkedin; });
-
     const photo = document.querySelector('.photo'), title = photo.querySelector('h1');
-    const words = ME.name.trim().split(/\s+/), half = Math.ceil(words.length / 2);
+    const fullName = title.textContent.trim(), words = fullName.split(/\s+/), half = Math.ceil(words.length / 2);
     function placeName() {
       const w = photo.clientWidth, h = photo.clientHeight, scale = Math.max(w / 2880, h / 1846);
       const stacked = matchMedia('(max-width: 760px), (max-width: 1000px) and (orientation: portrait)').matches;
-      const lines = stacked && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [ME.name];
+      const lines = stacked && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [fullName];
       title.replaceChildren(...lines.flatMap((text, i) => {
         const span = document.createElement('span');
         span.textContent = text;
@@ -914,7 +901,7 @@
       canvas.setAttribute('aria-hidden', 'true');
       canvas.width = W * dpr; canvas.height = H * dpr;
       const cover = '#020a07', hex = '0123456789abcdef';
-      const bytes = Array.from(new TextEncoder().encode(ME.name), (b) => b.toString(16).padStart(2, '0')).join('');
+      const bytes = Array.from(new TextEncoder().encode(fullName), (b) => b.toString(16).padStart(2, '0')).join('');
 
       const mask = document.createElement('canvas'), m = mask.getContext('2d', { willReadFrequently: true });
       mask.width = W; mask.height = H;
@@ -1041,8 +1028,8 @@
     }
 
     const input = document.getElementById('hash-input'), swap = document.getElementById('hash-swap');
-    const original = sha256(ME.name);
-    input.value = ME.name;
+    const original = sha256(fullName);
+    input.value = fullName;
     function showHash() {
       let changed = 0;
       document.getElementById('hash').replaceChildren(...Array.from(sha256(input.value), (char, i) => {
@@ -1051,13 +1038,13 @@
         if (char !== original[i]) { cell.className = 'new'; changed++; }
         return cell;
       }));
-      const same = input.value === ME.name;
+      const same = input.value === fullName;
       swap.textContent = same ? 'Change one letter' : 'Put my name back';
       document.getElementById('hash-result').textContent = same ? 'All 64 characters match the original.' : changed + ' of 64 characters changed.';
     }
     input.addEventListener('input', showHash);
     swap.addEventListener('click', () => {
-      input.value = input.value === ME.name ? ME.name.slice(0, -1) + (ME.name.endsWith('a') ? 'e' : 'a') : ME.name;
+      input.value = input.value === fullName ? fullName.slice(0, -1) + (fullName.endsWith('a') ? 'e' : 'a') : fullName;
       showHash();
     });
     showHash();
