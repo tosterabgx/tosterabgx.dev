@@ -11,7 +11,7 @@ function placeName() {
   }));
   title.style.fontSize = '100px';
   const spans = [...title.children], wide = spans.map((p) => p.offsetWidth / 100);
-  const size = Math.min(...wide.map((n) => w * 0.9 / n), h * (lines.length > 1 ? 0.12 : 0.27));
+  const size = Math.min(...wide.map((n) => w * (stacked ? 0.9 : 0.8) / n), h * (lines.length > 1 ? 0.12 : 0.24));
   const foot = (lines.length > 1 ? 640 : 626) * scale + (h - 1846 * scale) * 0.35;
   title.style.fontSize = size + 'px';
   spans.forEach((p, i) => {
@@ -21,7 +21,7 @@ function placeName() {
   const line = document.querySelector('.intro');
   line.style.cssText = '';
   if (!stacked) {
-    const start = (w - 2880 * scale) * 0.45 + 1640 * scale, end = (w + wide[0] * size) / 2 - size * 0.02;
+    const start = (w - 2880 * scale) * 0.45 + 1630 * scale, end = (w + wide[0] * size) / 2 - size * 0.02;
     line.style.fontSize = '100px';
     const fit = (end - start) / line.offsetWidth * 100;
     line.style.cssText = 'font-size:' + fit + 'px;top:' + (foot + size * 0.07) + 'px;right:' + (w - end + size * 0.07) + 'px';
@@ -50,10 +50,11 @@ function playIntro() {
   const size = parseFloat(getComputedStyle(title).fontSize);
   m.font = '700 ' + size + 'px "Funnel Display", system-ui, sans-serif';
   const box = m.measureText('H'), range = document.createRange();
-  let top = H, bottom = 0;
+  let top = H, bottom = 0, left = W, right = 0;
   title.querySelectorAll('span').forEach((span) => {
     const text = span.firstChild, r = span.getBoundingClientRect();
     top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+    left = Math.min(left, r.left); right = Math.max(right, r.right);
     const base = r.top + r.height / 2 + (box.fontBoundingBoxAscent - box.fontBoundingBoxDescent) / 2;
     for (let i = 0; i < text.length; i++) {
       range.setStart(text, i); range.setEnd(text, i + 1);
@@ -61,7 +62,7 @@ function playIntro() {
     }
   });
   const px = m.getImageData(0, 0, W, H).data, lit = [];
-  const midX = W / 2, midY = (top + bottom) / 2;
+  const midX = (left + right) / 2, midY = (top + bottom) / 2;
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     let sum = 0, n = 0;
     for (let j = 1; j < ch; j += 2) for (let i = 1; i < cw; i += 2) {
