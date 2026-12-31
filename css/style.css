@@ -91,7 +91,7 @@ a:hover {
   display: inline-block;
   padding: 0 24px;
   border: 1px solid var(--green);
-  border-radius: 26px;
+  border-radius: 14px;
   background: var(--green);
   color: #ffffff;
   font: 700 19px/50px var(--text);
