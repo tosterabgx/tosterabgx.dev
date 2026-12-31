@@ -4,7 +4,6 @@
    --deep: #06291e;
    --mint: #6fe3b2;
    --page: #ffffff;
-   --band: #eff7f2;
    --well: #e8f2ec;
    --cell: #d5e9de;
    --ink: #0d1c16;
@@ -16,7 +15,6 @@
    --bronze: #ad5c2c;
    --display: "Funnel Display", system-ui, sans-serif;
    --text: "Funnel Sans", system-ui, sans-serif;
-   --code: "Geist Mono", ui-monospace, monospace;
    --side: clamp(20px, 4.5vw, 64px);
  }
 
@@ -307,7 +305,7 @@
  }
 
  #projects {
-   padding-block: 136px;
+   padding-top: 136px;
  }
 
  .shot {
@@ -386,81 +384,6 @@
    margin-top: 10px;
    font-weight: 600;
    line-height: 44px;
- }
-
- .band {
-   background: var(--band);
-   padding-block: 104px 112px;
- }
-
- .demo {
-   display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
-   gap: 32px 72px;
-   align-items: end;
-   margin-bottom: 36px;
- }
-
- .demo p {
-   margin-top: 14px;
-   max-width: 42ch;
-   font-size: 20px;
-   line-height: 1.45;
- }
-
- .demo label {
-   display: block;
-   margin-bottom: 8px;
-   font-size: 16px;
-   font-weight: 500;
- }
-
- .row {
-   display: flex;
-   flex-wrap: wrap;
-   gap: 12px;
- }
-
- .row input {
-   flex: 1 1 200px;
-   min-width: 0;
-   height: 52px;
-   padding: 0 18px;
-   border: 1px solid #5f8272;
-   border-radius: 26px;
-   background: var(--page);
-   color: var(--ink);
-   font: 400 18px var(--text);
- }
-
- .hash {
-   display: grid;
-   grid-template-columns: repeat(16, minmax(0, 1fr));
-   gap: 6px;
- }
-
- .hash span {
-   display: grid;
-   place-items: center;
-   aspect-ratio: 1;
-   max-height: 68px;
-   width: 100%;
-   border-radius: 10px;
-   background: var(--cell);
-   color: var(--soft);
-   font: 500 clamp(19px, 1.8vw, 25px)/1 var(--code);
- }
-
- .hash span.new {
-   background: var(--green);
-   color: #ffffff;
-   font-weight: 700;
- }
-
- .result {
-   margin-top: 22px;
-   font-size: 19px;
-   font-weight: 500;
  }
 
  #about {
@@ -599,22 +522,13 @@
    }
 
    #projects {
-     padding-block: 96px;
+     padding-top: 96px;
    }
 
    .lead,
    .pair,
-   .demo,
    #about {
      grid-template-columns: minmax(0, 1fr);
-   }
-
-   .band {
-     padding-block: 80px;
-   }
-
-   .hash {
-     grid-template-columns: repeat(8, minmax(0, 1fr));
    }
 
    #about {
