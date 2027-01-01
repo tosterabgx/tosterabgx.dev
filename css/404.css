@@ -1,0 +1,62 @@
+:root {
+  --on-deep: #ffffff;
+  --on-deep-soft: #cfe6db;
+  --mint-light: #97efca;
+}
+
+.lost {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.lost main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(32px, 6vh, 72px);
+}
+
+.digits {
+  position: relative;
+  margin: auto 0 auto -0.01em;
+  color: var(--mint);
+  font: 700 min(53vw, 62vh, 720px, max(120px, 100vh - 240px))/0.8 var(--display);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.digits.drawn {
+  color: transparent;
+}
+
+.digits canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.lost h1 {
+  margin-top: 32px;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 1.05;
+}
+
+.lost .btn {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--deep);
+}
+
+.lost .btn:hover {
+  background: var(--mint-light);
+}
+
+.lost .btn:active {
+  background: var(--on-deep-soft);
+}
+
+.lost :focus-visible {
+  outline-color: var(--on-deep);
+}
