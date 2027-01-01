@@ -63,13 +63,18 @@ h2 {
 
 a {
   color: inherit;
-  text-decoration-color: var(--green);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+.top nav a,
+.code {
+  background: linear-gradient(var(--green), var(--green)) 0 calc(50% + 0.7em) / 0% 2px no-repeat;
+  transition: background-size 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top nav a:hover,
+.code:hover {
+  background-size: 100% 2px, 100% 2px;
 }
 
 :focus-visible {
@@ -188,14 +193,6 @@ a:hover {
   font-size: clamp(16px, 1.05vw, 24px);
   font-weight: 500;
   line-height: 44px;
-}
-
-.top nav a {
-  text-decoration-line: none;
-}
-
-.top nav a:hover {
-  text-decoration-line: underline;
 }
 
 .intro {
@@ -393,6 +390,8 @@ a:hover {
   margin-right: 20px;
   font-weight: 600;
   line-height: 44px;
+  background-image: linear-gradient(var(--green), var(--green)), linear-gradient(#9cc7b0, #9cc7b0);
+  background-size: 0% 2px, 100% 2px;
 }
 
 #about {
@@ -554,6 +553,8 @@ footer small {
     scroll-behavior: auto;
   }
 
+  .top nav a,
+  .code,
   .wins li,
   .wins li :is(h3, b, p, .year) {
     transition: none;
