@@ -67,13 +67,15 @@ a {
 }
 
 .top nav a,
-.code {
+.code,
+dd a {
   background: linear-gradient(var(--green), var(--green)) 0 calc(50% + 0.7em) / 0% 2px no-repeat;
   transition: background-size 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .top nav a:hover,
-.code:hover {
+.code:hover,
+dd a:hover {
   background-size: 100% 2px, 100% 2px;
 }
 
@@ -390,6 +392,10 @@ a {
   margin-right: 20px;
   font-weight: 600;
   line-height: 44px;
+}
+
+.code,
+dd a {
   background-image: linear-gradient(var(--green), var(--green)), linear-gradient(#9cc7b0, #9cc7b0);
   background-size: 0% 2px, 100% 2px;
 }
@@ -433,6 +439,21 @@ dt {
 
 dd {
   font-weight: 500;
+}
+
+dd a {
+  display: inline-block;
+}
+
+#guitar {
+  padding-block: 32px 128px;
+}
+
+#guitar h1 {
+  margin-top: 48px;
+  font-size: clamp(3rem, 8vw, 7.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 footer {
@@ -480,6 +501,28 @@ footer small {
   margin-top: 88px;
   font-size: 16px;
   color: #cfe6db;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: var(--deep);
+}
+
+.videos .tall {
+  grid-area: 1 / 2 / span 2;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
 }
 
 @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
@@ -535,8 +578,15 @@ footer small {
 
   .lead,
   .pair,
+  .videos,
   #about {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .videos .tall {
+    grid-area: auto;
+    height: auto;
+    min-height: 0;
   }
 
   #about {
@@ -555,6 +605,7 @@ footer small {
 
   .top nav a,
   .code,
+  dd a,
   .wins li,
   .wins li :is(h3, b, p, .year) {
     transition: none;
