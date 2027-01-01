@@ -66,8 +66,7 @@ function playIntro() {
     small = W <= 760;
   const cw = small ? 3 : 4,
     ch = small ? 4 : 6,
-    cols = Math.ceil(W / cw),
-    rows = Math.ceil(H / ch);
+    cols = Math.ceil(W / cw);
   const canvas = document.createElement("canvas"),
     ctx = canvas.getContext("2d");
   canvas.className = "intro-canvas";
@@ -76,62 +75,35 @@ function playIntro() {
   canvas.height = H * dpr;
   const cover = "#020a07",
     hex = "0123456789abcdef";
-  const bytes = Array.from(new TextEncoder().encode(fullName), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
 
-  const mask = document.createElement("canvas"),
-    m = mask.getContext("2d", { willReadFrequently: true });
-  mask.width = W;
-  mask.height = H;
   const size = parseFloat(getComputedStyle(title).fontSize);
-  m.font = "700 " + size + 'px "Funnel Display", system-ui, sans-serif';
-  const box = m.measureText("H"),
-    range = document.createRange();
   let top = H,
     bottom = 0,
     left = W,
     right = 0;
-  title.querySelectorAll("span").forEach((span) => {
-    const text = span.firstChild,
-      r = span.getBoundingClientRect();
-    top = Math.min(top, r.top);
-    bottom = Math.max(bottom, r.bottom);
-    left = Math.min(left, r.left);
-    right = Math.max(right, r.right);
-    const base =
-      r.top + r.height / 2 + (box.fontBoundingBoxAscent - box.fontBoundingBoxDescent) / 2;
-    for (let i = 0; i < text.length; i++) {
-      range.setStart(text, i);
-      range.setEnd(text, i + 1);
-      m.fillText(text.data[i], range.getBoundingClientRect().left, base);
-    }
+  const lit = hexCells(fullName, W, H, cw, ch, (m) => {
+    m.font = "700 " + size + 'px "Funnel Display", system-ui, sans-serif';
+    const box = m.measureText("H"),
+      range = document.createRange();
+    title.querySelectorAll("span").forEach((span) => {
+      const text = span.firstChild,
+        r = span.getBoundingClientRect();
+      top = Math.min(top, r.top);
+      bottom = Math.max(bottom, r.bottom);
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.right);
+      const base =
+        r.top + r.height / 2 + (box.fontBoundingBoxAscent - box.fontBoundingBoxDescent) / 2;
+      for (let i = 0; i < text.length; i++) {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        m.fillText(text.data[i], range.getBoundingClientRect().left, base);
+      }
+    });
   });
-  const px = m.getImageData(0, 0, W, H).data,
-    lit = [];
+  for (const p of lit) p.at = 90 + (p.x / cw / cols) * 620 + Math.random() * 620;
   const midX = (left + right) / 2,
     midY = (top + bottom) / 2;
-  for (let y = 0; y < rows; y++)
-    for (let x = 0; x < cols; x++) {
-      let sum = 0,
-        n = 0;
-      for (let j = 1; j < ch; j += 2)
-        for (let i = 1; i < cw; i += 2) {
-          const a = (y * ch + j) * W + x * cw + i;
-          if (x * cw + i < W && y * ch + j < H) {
-            sum += px[a * 4 + 3];
-            n++;
-          }
-        }
-      if (n && sum / n > 90)
-        lit.push({
-          x: x * cw,
-          y: y * ch,
-          c: hex.indexOf(bytes[(x + y * 7) % bytes.length]),
-          at: 90 + (x / cols) * 620 + Math.random() * 620,
-          power: sum / n / 255,
-        });
-    }
 
   const pad = small ? 5 : 7,
     sprite = (color, glow, blur) => {
